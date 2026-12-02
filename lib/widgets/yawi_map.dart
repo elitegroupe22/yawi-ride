@@ -38,8 +38,15 @@ class YawiMap extends StatelessWidget {
   final double bottomInset;
 
   /// Cadre la carte sur les repères donnés en tenant compte du panneau du bas.
+  /// Fournisseur de tuiles imposé (rendus d'aperçu) ; par défaut celui de flutter_map, avec cache.
+  static TileProvider? tileProvider;
+  static TileDisplay? tileDisplay;
+
+  /// Cadrage imposé (rendus d'aperçu) : remplace le cadrage initial et désactive [fit].
+  static (LatLng, double)? fixedCamera;
+
   static void fit(MapController c, List<LatLng> points, {double bottom = 300}) {
-    if (points.isEmpty) return;
+    if (points.isEmpty || fixedCamera != null) return;
     if (points.length == 1) {
       c.move(points.first, 15.5);
       return;
@@ -56,8 +63,8 @@ class YawiMap extends StatelessWidget {
     return FlutterMap(
       mapController: controller,
       options: MapOptions(
-        initialCenter: center,
-        initialZoom: zoom,
+        initialCenter: fixedCamera?.$1 ?? center,
+        initialZoom: fixedCamera?.$2 ?? zoom,
         minZoom: 5,
         maxZoom: 19,
         backgroundColor: const Color(0xFFE8ECF1),
@@ -68,6 +75,8 @@ class YawiMap extends StatelessWidget {
       ),
       children: [
         TileLayer(
+          tileProvider: tileProvider,
+          tileDisplay: tileDisplay ?? const TileDisplay.fadeIn(),
           urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
           userAgentPackageName: 'gn.yawi.app',
           maxNativeZoom: 19,

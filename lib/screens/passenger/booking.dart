@@ -254,7 +254,7 @@ class _BookingScreenState extends State<BookingScreen> {
           Text(s['name'].toString(), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
           const SizedBox(height: 2),
           Text(
-            drivers == 0 ? 'Aucun chauffeur à proximité' : (eta != null ? 'À $eta min · ${s['capacity']} places' : '$drivers chauffeur(s) proches'),
+            drivers == 0 ? 'Aucun chauffeur à proximité' : (eta != null ? 'À $eta min · ${s['capacity']} ${s['capacity'] == 1 ? 'place' : 'places'}' : '$drivers chauffeur(s) proches'),
             style: TextStyle(fontSize: 13, color: drivers == 0 ? const Color(0xFF8A5A00) : Y.ardoise),
           ),
         ])),
