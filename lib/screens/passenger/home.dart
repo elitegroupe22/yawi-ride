@@ -12,6 +12,7 @@ import '../../widgets/yawi_map.dart';
 import '../common/place_search.dart';
 import 'booking.dart';
 import 'delivery.dart';
+import 'rental.dart';
 import 'ride_tracking.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -132,12 +133,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             const SizedBox(height: 16),
             Text('Bonjour ${session.firstName}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
             const SizedBox(height: 14),
-            SegmentedButton<bool>(
+            SegmentedButton<int>(
               segments: const [
-                ButtonSegment(value: false, icon: Icon(Icons.local_taxi_outlined), label: Text('Course')),
-                ButtonSegment(value: true, icon: Icon(Icons.inventory_2_outlined), label: Text('Colis')),
+                ButtonSegment(value: 0, icon: Icon(Icons.local_taxi_outlined), label: Text('Course')),
+                ButtonSegment(value: 1, icon: Icon(Icons.inventory_2_outlined), label: Text('Colis')),
+                ButtonSegment(value: 2, icon: Icon(Icons.key_outlined), label: Text('Location')),
               ],
-              selected: {_parcel},
+              selected: {_parcel ? 1 : 0},
               showSelectedIcon: false,
               style: SegmentedButton.styleFrom(
                 selectedBackgroundColor: Y.nuit,
@@ -146,7 +148,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 minimumSize: const Size.fromHeight(46),
                 textStyle: const TextStyle(fontFamily: Y.texte, fontWeight: FontWeight.w700),
               ),
-              onSelectionChanged: (s) => setState(() => _parcel = s.first),
+              onSelectionChanged: (s) {
+                // Location : catalogue à part, la sélection Course / Colis reste inchangée.
+                if (s.first == 2) {
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const RentalCatalogScreen()));
+                  return;
+                }
+                setState(() => _parcel = s.first == 1);
+              },
             ),
             const SizedBox(height: 14),
             Material(

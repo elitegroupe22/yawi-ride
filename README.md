@@ -230,6 +230,10 @@ classification par âge, **compte de démonstration** passager et chauffeur pour
 - Onglet **Navettes** du chauffeur : scan continu des cartes d'employés (QR signé), file hors ligne, assistant de proximité.
 - `lib/core/presence.dart` : la position du client est envoyée à Yawi à l'ouverture (si déjà autorisée), toutes les 15 s en course, et immédiatement quand l'équipe d'urgence la demande (notification de type `locate`).
 
+## Location de véhicules
+
+`lib/screens/passenger/rental.dart` : catalogue avec dates et filtre chauffeur, fiche avec photos et devis en direct, réservation, mes locations, annulation. Accès : segment « Location » de l'accueil passager.
+
 ## Appels par internet
 
 `lib/core/calls.dart` (LiveKit + flutter_callkit_incoming), `lib/screens/common/call_screen.dart`, `lib/widgets/call_options.dart`.
