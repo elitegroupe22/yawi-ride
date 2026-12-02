@@ -11,10 +11,10 @@
 | Langue principale | Français |
 | Prix | Gratuit |
 | Public | 18 ans et plus (le service s'adresse à des adultes ; comptes chauffeurs majeurs uniquement) |
-| Site | https://yawi.elitegroupe-sarl.com |
-| Confidentialité | https://yawi.elitegroupe-sarl.com/confidentialite |
-| Conditions | https://yawi.elitegroupe-sarl.com/conditions |
-| Suppression du compte | https://yawi.elitegroupe-sarl.com/supprimer-mon-compte |
+| Site | https://www.yawiride.com |
+| Confidentialité | https://www.yawiride.com/confidentialite |
+| Conditions | https://www.yawiride.com/conditions |
+| Suppression du compte | https://www.yawiride.com/supprimer-mon-compte |
 | E-mail de contact | (celui saisi dans Réglages › Coordonnées) |
 
 ## Description courte (Google Play, 80 caractères max)

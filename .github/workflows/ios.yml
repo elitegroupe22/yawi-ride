@@ -11,7 +11,7 @@
 #   CERTIFICATE_PRIVATE_KEY           clé RSA privée servant au certificat de distribution (voir README)
 #   GOOGLE_SERVICE_INFO_PLIST         contenu de GoogleService-Info.plist (Firebase, notifications) — facultatif
 # Variables (facultatives) :
-#   YAWI_URL                          adresse du serveur (par défaut https://yawi.elitegroupe-sarl.com)
+#   YAWI_URL                          adresse du serveur (par défaut https://www.yawiride.com)
 #   UPLOAD_TESTFLIGHT                 « true » pour envoyer chaque build signé sur TestFlight
 name: iOS
 
@@ -31,7 +31,7 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 60
     env:
-      YAWI_URL: ${{ vars.YAWI_URL || 'https://yawi.elitegroupe-sarl.com' }}
+      YAWI_URL: ${{ vars.YAWI_URL || 'https://www.yawiride.com' }}
       APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
       APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.APP_STORE_CONNECT_KEY_IDENTIFIER }}
       APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}

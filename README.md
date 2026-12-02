@@ -5,7 +5,7 @@ Projet indépendant du site : il se connecte à l'**API du back-office** Laravel
 Le site et l'application se déploient séparément ; seule l'adresse du serveur les relie (`YAWI_URL`).
 
 - Identifiant : `gn.yawi.app` — nom affiché : **Yawi**
-- Serveur par défaut : `https://yawi.elitegroupe-sarl.com` (modifiable à la compilation)
+- Serveur par défaut : `https://www.yawiride.com` (modifiable à la compilation)
 - Android 7.0 minimum (API 24), cible Android 16 (API 36, exigée par Google Play depuis le 31/08/2026)
 
 ## Ce que fait l'application
@@ -138,7 +138,7 @@ php artisan migrate --force                        # table personal_access_token
 php artisan optimize:clear
 ```
 
-Vérification rapide : `https://yawi.elitegroupe-sarl.com/api/v1/config` doit renvoyer du JSON.
+Vérification rapide : `https://www.yawiride.com/api/v1/config` doit renvoyer du JSON.
 
 ## Publier sur Google Play
 

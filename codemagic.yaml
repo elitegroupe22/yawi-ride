@@ -14,7 +14,7 @@ workflows:
       groups:
         - yawi
       vars:
-        YAWI_URL: https://yawi.elitegroupe-sarl.com
+        YAWI_URL: https://www.yawiride.com
       ios_signing:
         distribution_type: app_store
         bundle_identifier: gn.yawi.app

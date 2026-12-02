@@ -9,7 +9,7 @@
 #   ANDROID_KEY_PASSWORD      mot de passe de la clé
 #   GOOGLE_SERVICES_JSON      contenu de google-services.json (Firebase, notifications push) — facultatif
 # Variable (facultative) :
-#   YAWI_URL                  adresse du serveur (par défaut https://yawi.elitegroupe-sarl.com)
+#   YAWI_URL                  adresse du serveur (par défaut https://www.yawiride.com)
 name: Android
 
 on:
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      YAWI_URL: ${{ vars.YAWI_URL || 'https://yawi.elitegroupe-sarl.com' }}
+      YAWI_URL: ${{ vars.YAWI_URL || 'https://www.yawiride.com' }}
     steps:
       - uses: actions/checkout@v4
 
